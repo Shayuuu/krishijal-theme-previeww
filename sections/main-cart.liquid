@@ -1,0 +1,33 @@
+<section class="section">
+  <div class="container cart-page">
+    <h1 class="section__title">{{ 'cart.title' | t }}</h1>
+    {%- if cart.item_count == 0 -%}
+      <p>{{ 'cart.empty' | t }}</p>
+      <a class="btn btn--gold" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a>
+    {%- else -%}
+      <form action="{{ routes.cart_url }}" method="post">
+        {%- for item in cart.items -%}
+          <article class="cart-line">
+            <img src="{{ item.image | image_url: width: 160 }}" alt="{{ item.title | escape }}" width="64" height="64">
+            <div>
+              <a href="{{ item.url }}"><strong>{{ item.product.title }}</strong></a>
+              <div>{{ item.variant.title }}</div>
+              <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="{{ 'cart.quantity' | t }}">
+            </div>
+            <div>{{ item.final_line_price | money }}</div>
+          </article>
+        {%- endfor -%}
+        <p>{{ 'cart.subtotal' | t }} <strong>{{ cart.total_price | money }}</strong></p>
+        <button class="btn btn--forest" name="update" type="submit">Update</button>
+        <button class="btn btn--gold" name="checkout" type="submit">{{ 'cart.checkout' | t }}</button>
+      </form>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart",
+  "settings": []
+}
+{% endschema %}

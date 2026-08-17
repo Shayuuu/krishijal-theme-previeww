@@ -1,0 +1,22 @@
+<section class="section">
+  <div class="container">
+    <h1 class="section__title">Collections</h1>
+    <div class="collection-grid">
+      {%- for collection in collections -%}
+        <a class="card" href="{{ collection.url }}">
+          {%- if collection.featured_image -%}
+            <img src="{{ collection.featured_image | image_url: width: 720 }}" alt="{{ collection.title | escape }}" width="360" height="240" loading="lazy">
+          {%- endif -%}
+          <div class="card__body"><h3>{{ collection.title }}</h3></div>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collections list",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,28 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "about": "Science-backed soil conditioners for farmers who want better yields without harming the land.",
+        "menu_heading": "Explore",
+        "contact_heading": "Talk to us",
+        "email": "hello@krishijal.in",
+        "phone": "+91 90000 00000",
+        "newsletter_heading": "Season notes",
+        "newsletter_text": "Crop calendars, soil tips, and offer alerts.",
+        "placeholder": "Your email",
+        "button_label": "Join",
+        "legal": "All rights reserved."
+      },
+      "blocks": {
+        "c1": { "type": "cert", "settings": { "label": "Made in India" } },
+        "c2": { "type": "cert", "settings": { "label": "ISO 9001:2015" } },
+        "c3": { "type": "cert", "settings": { "label": "Please recycle" } }
+      },
+      "block_order": ["c1", "c2", "c3"]
+    }
+  },
+  "order": ["footer"]
+}

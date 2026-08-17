@@ -1,0 +1,50 @@
+{
+  "general": {
+    "meta": {
+      "title": "KrishiJal — Healthy Soil. Stronger Crops. Better Harvests.",
+      "description": "KrishiJal Humic + Fulvic Soil Conditioner with 70% Potassium Humate and 25% Fulvic Acid. Water-soluble capsules for stronger roots, better water retention, and higher yields."
+    },
+    "accessibility": {
+      "skip_to_content": "Skip to content",
+      "close": "Close",
+      "menu": "Menu",
+      "cart": "Cart",
+      "search": "Search",
+      "previous": "Previous",
+      "next": "Next"
+    }
+  },
+  "header": {
+    "shop": "Shop",
+    "benefits": "Benefits",
+    "how_to_use": "How to use",
+    "science": "Science",
+    "about": "Our story",
+    "faq": "FAQ"
+  },
+  "cart": {
+    "title": "Your cart",
+    "empty": "Your cart is empty.",
+    "continue": "Continue shopping",
+    "checkout": "Checkout",
+    "subtotal": "Subtotal",
+    "remove": "Remove",
+    "quantity": "Quantity",
+    "added": "Added to cart"
+  },
+  "product": {
+    "add_to_cart": "Add to cart",
+    "sold_out": "Sold out",
+    "from": "From",
+    "per_day": "/ application"
+  },
+  "newsletter": {
+    "success": "Thank you for subscribing.",
+    "error": "Please enter a valid email."
+  },
+  "404": {
+    "title": "Page not found",
+    "text": "The field you were looking for is fallow. Let’s take you back to healthy soil.",
+    "button": "Back to home"
+  }
+}

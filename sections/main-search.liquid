@@ -1,0 +1,32 @@
+<section class="section">
+  <div class="container">
+    {%- paginate search.results by 24 -%}
+      <h1 class="section__title">{{ 'general.accessibility.search' | t }}</h1>
+      <form action="{{ routes.search_url }}" method="get" class="newsletter" style="max-width:480px;margin:1rem 0 2rem">
+        <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search products">
+        <button class="btn btn--gold" type="submit">{{ 'general.accessibility.search' | t }}</button>
+      </form>
+      <div class="collection-grid">
+        {%- for item in search.results -%}
+          {%- if item.object_type == 'product' -%}
+            {% render 'product-card', product: item %}
+          {%- else -%}
+            <a class="card" href="{{ item.url }}"><div class="card__body"><h3>{{ item.title }}</h3></div></a>
+          {%- endif -%}
+        {%- else -%}
+          <p>No results found.</p>
+        {%- endfor -%}
+      </div>
+      {%- if paginate.pages > 1 -%}
+        <nav>{{ paginate | default_pagination }}</nav>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Search",
+  "settings": []
+}
+{% endschema %}

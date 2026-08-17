@@ -1,0 +1,82 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="logo" href="{{ routes.root_url }}">
+          <span class="logo__text">Krishi<span>Jal</span></span>
+        </a>
+        <p>{{ section.settings.about }}</p>
+        <p class="hindi" style="color:#d4af37">{{ settings.hindi_tagline }}</p>
+      </div>
+      <div>
+        <h3>{{ section.settings.menu_heading }}</h3>
+        <ul>
+          {%- for link in section.settings.menu.links -%}
+            <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+          {%- else -%}
+            <li><a href="/pages/shop">Shop</a></li>
+            <li><a href="/pages/how-to-use">How to use</a></li>
+            <li><a href="/pages/science">Science</a></li>
+            <li><a href="/pages/faq">FAQ</a></li>
+          {%- endfor -%}
+        </ul>
+      </div>
+      <div>
+        <h3>{{ section.settings.contact_heading }}</h3>
+        <ul>
+          {%- if section.settings.email != blank -%}<li><a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a></li>{%- endif -%}
+          {%- if section.settings.phone != blank -%}<li><a href="tel:{{ section.settings.phone }}">{{ section.settings.phone }}</a></li>{%- endif -%}
+          {%- if settings.social_instagram != blank -%}<li><a href="{{ settings.social_instagram }}">Instagram</a></li>{%- endif -%}
+          {%- if settings.social_whatsapp != blank -%}<li><a href="{{ settings.social_whatsapp }}">WhatsApp</a></li>{%- endif -%}
+        </ul>
+      </div>
+      <div>
+        <h3>{{ section.settings.newsletter_heading }}</h3>
+        <p>{{ section.settings.newsletter_text }}</p>
+        {%- form 'customer', class: 'newsletter', data-newsletter: '' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <label class="visually-hidden" for="FooterEmail">Email</label>
+          <input id="FooterEmail" type="email" name="contact[email]" placeholder="{{ section.settings.placeholder }}" required>
+          <button class="btn btn--gold" type="submit">{{ section.settings.button_label }}</button>
+        {%- endform -%}
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span data-year></span> {{ shop.name }}. {{ section.settings.legal }}</span>
+      <div class="certs">
+        {%- for block in section.blocks -%}
+          <span {{ block.shopify_attributes }}>{{ block.settings.label }}</span>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "class": "section-footer",
+  "settings": [
+    { "type": "textarea", "id": "about", "label": "About", "default": "Science-backed soil conditioners for farmers who want better yields without harming the land." },
+    { "type": "text", "id": "menu_heading", "label": "Menu heading", "default": "Explore" },
+    { "type": "link_list", "id": "menu", "label": "Menu" },
+    { "type": "text", "id": "contact_heading", "label": "Contact heading", "default": "Talk to us" },
+    { "type": "text", "id": "email", "label": "Email", "default": "hello@krishijal.in" },
+    { "type": "text", "id": "phone", "label": "Phone", "default": "+91 90000 00000" },
+    { "type": "text", "id": "newsletter_heading", "label": "Newsletter heading", "default": "Season notes" },
+    { "type": "text", "id": "newsletter_text", "label": "Newsletter text", "default": "Crop calendars, soil tips, and offer alerts." },
+    { "type": "text", "id": "placeholder", "label": "Email placeholder", "default": "Your email" },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Join" },
+    { "type": "text", "id": "legal", "label": "Legal line", "default": "All rights reserved." }
+  ],
+  "blocks": [
+    {
+      "type": "cert",
+      "name": "Certification",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Made in India" }
+      ]
+    }
+  ]
+}
+{% endschema %}

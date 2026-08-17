@@ -1,0 +1,51 @@
+<section class="section section--cream" id="faq">
+  <div class="container">
+    <div class="section__head" style="justify-content:center;text-align:center">
+      <div>
+        <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+        <h2 class="section__title" style="max-width:none">{{ section.settings.heading }}</h2>
+      </div>
+    </div>
+    <div class="faq">
+      {%- for block in section.blocks -%}
+        <details {% if forloop.first %}open{% endif %} {{ block.shopify_attributes }}>
+          <summary>{{ block.settings.question }}</summary>
+          <p>{{ block.settings.answer }}</p>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "class": "section-faq",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Questions" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Before you add it to the tank" }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "Which crops can I use this on?" },
+        { "type": "textarea", "id": "answer", "label": "Answer", "default": "KrishiJal is suitable for all crops including cereals, vegetables, sugarcane, cotton, and orchards." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ",
+      "blocks": [
+        { "type": "item", "settings": { "question": "Which crops can I use KrishiJal on?", "answer": "It is formulated for all crops — cereals, pulses, vegetables, sugarcane, cotton, and orchards. Follow the same 1 capsule to 15 L sprayer method." } },
+        { "type": "item", "settings": { "question": "How often should I spray?", "answer": "Repeat every 15–20 days. Apply in the morning or evening for best absorption." } },
+        { "type": "item", "settings": { "question": "Why wait 1–2 hours after mixing?", "answer": "The activate step lets the humic and fulvic fractions fully dissolve so the spray is even and effective." } },
+        { "type": "item", "settings": { "question": "Is it safe and eco-friendly?", "answer": "Yes. KrishiJal is 100% safe and eco-friendly when used as directed, and designed to nourish soil rather than strip it." } },
+        { "type": "item", "settings": { "question": "What is in each capsule?", "answer": "The flagship conditioner is enriched with 70% Potassium Humate and 25% Fulvic Acid in a water-soluble capsule." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

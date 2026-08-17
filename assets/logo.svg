@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 56" fill="none" role="img" aria-label="KrishiJal">
+  <defs>
+    <linearGradient id="kjGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F3D77A"/>
+      <stop offset="100%" stop-color="#D4AF37"/>
+    </linearGradient>
+  </defs>
+  <path d="M28 8c9 0 16 9 16 18 0 10-7 17-16 20-9-3-16-10-16-20 0-9 7-18 16-18z" stroke="url(#kjGold)" stroke-width="2"/>
+  <path d="M28 32c-4-6-3.5-12 0-15 3.5 3 4 9 0 15z" fill="url(#kjGold)"/>
+  <path d="M24 24c-5-2-6-8-3-11" stroke="#76B82D" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M32 24c5-2 6-8 3-11" stroke="#76B82D" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="54" y="36" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="700">
+    <tspan fill="#F6F1E4">Krishi</tspan><tspan fill="#D4AF37">Jal</tspan>
+  </text>
+</svg>

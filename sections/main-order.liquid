@@ -1,0 +1,13 @@
+<section class="section">
+  <div class="container">
+    <h1 class="section__title">{{ order.name }}</h1>
+    <p>{{ order.created_at | date: '%d %b %Y' }} · {{ order.financial_status_label }}</p>
+    <ul>
+      {%- for line_item in order.line_items -%}
+        <li>{{ line_item.title }} × {{ line_item.quantity }} — {{ line_item.final_line_price | money }}</li>
+      {%- endfor -%}
+    </ul>
+    <p>Total {{ order.total_price | money }}</p>
+  </div>
+</section>
+{% schema %}{ "name": "Order" }{% endschema %}

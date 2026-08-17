@@ -1,0 +1,47 @@
+<section class="section section--cream" id="about">
+  <div class="container">
+    <div class="about">
+      <div class="about__media">
+        {%- if section.settings.image != blank -%}
+          <img
+            src="{{ section.settings.image | image_url: width: 1200 }}"
+            alt="{{ section.settings.image.alt | escape }}"
+            width="720"
+            height="576"
+            loading="lazy"
+          >
+        {%- else -%}
+          <img src="{{ 'farmer-soil.jpg' | asset_url }}" alt="Farmer holding healthy soil" width="720" height="576" loading="lazy">
+        {%- endif -%}
+      </div>
+      <div>
+        <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+        <h2 class="section__title">{{ section.settings.heading }}</h2>
+        <div class="rte">{{ section.settings.body }}</div>
+        {%- if section.settings.quote != blank -%}
+          <blockquote class="quote hindi">{{ section.settings.quote }}</blockquote>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About brand",
+  "class": "section-about",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Our story" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Healthy soil is the harvest." },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Body",
+      "default": "<p>KrishiJal is an innovative agricultural solutions brand dedicated to improving soil health and enhancing crop productivity through science-backed, eco-friendly products. Designed for farmers who seek better yields with sustainable farming practices, KrishiJal offers advanced soil conditioning solutions that strengthen plant growth from the roots up.</p><p>Our flagship Humic + Fulvic Soil Conditioner is enriched with 70% Potassium Humate and 25% Fulvic Acid. Every product is developed with a focus on efficiency, quality, and environmental responsibility — helping farmers achieve higher yields while nurturing the land for future generations.</p>"
+    },
+    { "type": "text", "id": "quote", "label": "Quote", "default": "स्वस्थ मिट्टी, बेहतर फसल, खुशहाल किसान" }
+  ],
+  "presets": [{ "name": "About brand" }]
+}
+{% endschema %}

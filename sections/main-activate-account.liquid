@@ -1,0 +1,11 @@
+<section class="section">
+  <div class="container" style="max-width:420px">
+    <h1 class="section__title">Activate account</h1>
+    {%- form 'activate_customer_password' -%}
+      <input type="password" name="customer[password]" placeholder="Password" required style="width:100%;margin:.4rem 0;padding:.8rem;border-radius:.8rem;border:1px solid var(--kj-line)">
+      <input type="password" name="customer[password_confirmation]" placeholder="Confirm password" required style="width:100%;margin:.4rem 0 1rem;padding:.8rem;border-radius:.8rem;border:1px solid var(--kj-line)">
+      <button class="btn btn--gold btn--full" type="submit">Activate</button>
+    {%- endform -%}
+  </div>
+</section>
+{% schema %}{ "name": "Activate account" }{% endschema %}

@@ -1,0 +1,62 @@
+<section class="section" id="reviews">
+  <div class="container">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+        <h2 class="section__title">{{ section.settings.heading }}</h2>
+      </div>
+    </div>
+    <div class="reviews">
+      {%- for block in section.blocks -%}
+        <article class="review" {{ block.shopify_attributes }}>
+          <div class="stars" aria-label="{{ block.settings.stars }} star rating">
+            {%- for i in (1..5) -%}
+              {%- if i <= block.settings.stars -%}★{%- else -%}☆{%- endif -%}
+            {%- endfor -%}
+          </div>
+          <p>“{{ block.settings.quote }}”</p>
+          <footer>
+            <div class="avatar">{{ block.settings.name | slice: 0 }}</div>
+            <div>
+              <strong>{{ block.settings.name }}</strong>
+              <small>{{ block.settings.role }}</small>
+            </div>
+          </footer>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "class": "section-testimonials",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "From the field" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Farmers who switched the soil first" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "range", "id": "stars", "min": 1, "max": 5, "step": 1, "label": "Stars", "default": 5 },
+        { "type": "textarea", "id": "quote", "label": "Quote", "default": "Roots were visibly stronger within two sprays." },
+        { "type": "text", "id": "name", "label": "Name", "default": "Ramesh Patil" },
+        { "type": "text", "id": "role", "label": "Role", "default": "Sugarcane farmer, Kolhapur" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        { "type": "review", "settings": { "quote": "Capsule mixing is simple and the crop stayed greener through a dry patch. Water holding is the difference I noticed first.", "name": "Ramesh Patil", "role": "Sugarcane farmer, Kolhapur" } },
+        { "type": "review", "settings": { "quote": "We used it on vegetables after transplanting. Root establishment was faster than last season, and the spray tank stayed clean.", "name": "Lakshmi Reddy", "role": "Horticulture, Guntur" } },
+        { "type": "review", "settings": { "quote": "I was tired of messy powders. One capsule, wait, spray. My paddy tillering improved and I will repeat every 15 days.", "name": "Harjeet Singh", "role": "Paddy farmer, Ludhiana" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

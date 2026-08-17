@@ -1,0 +1,37 @@
+<section class="section">
+  <div class="container product-layout">
+    <div>
+      {%- if product.featured_image -%}
+        <img
+          src="{{ product.featured_image | image_url: width: 1200 }}"
+          alt="{{ product.featured_image.alt | default: product.title | escape }}"
+          width="600"
+          height="750"
+        >
+      {%- else -%}
+        <img src="{{ 'product-bottle.jpg' | asset_url }}" alt="{{ product.title | escape }}" width="600" height="750">
+      {%- endif -%}
+    </div>
+    <div>
+      <p class="eyebrow">{{ product.vendor | default: shop.name }}</p>
+      <h1 class="section__title">{{ product.title }}</h1>
+      <p class="price-now">{{ product.selected_or_first_available_variant.price | money }}</p>
+      <div class="rte">{{ product.description }}</div>
+      {%- form 'product', product, data-product-form: '', data-title: product.title -%}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        <label class="visually-hidden" for="qty">{{ 'cart.quantity' | t }}</label>
+        <input id="qty" type="number" name="quantity" value="1" min="1" style="max-width:6rem;margin:1rem 0;padding:.6rem">
+        <button class="btn btn--gold" type="submit" {% unless product.available %}disabled{% endunless %}>
+          {%- if product.available -%}{{ 'product.add_to_cart' | t }}{%- else -%}{{ 'product.sold_out' | t }}{%- endif -%}
+        </button>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,97 @@
+<section class="section section--deep" id="science">
+  <div class="container">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow" style="color:#f3d77a">{{ section.settings.eyebrow }}</p>
+        <h2 class="section__title">{{ section.settings.heading }}</h2>
+        <p class="section__lead">{{ section.settings.lead }}</p>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="stage__canvas" data-stage>
+        <div class="stage__bottle" data-bottle>
+          {%- if section.settings.image != blank -%}
+            <img src="{{ section.settings.image | image_url: width: 900 }}" alt="{{ section.settings.heading | escape }}" width="420" height="520" draggable="false" loading="lazy">
+          {%- else -%}
+            <img src="{{ 'product-bottle.jpg' | asset_url }}" alt="KrishiJal bottle" width="420" height="520" draggable="false" loading="lazy">
+          {%- endif -%}
+        </div>
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'hotspot' -%}
+            <button
+              class="hotspot"
+              type="button"
+              data-hotspot
+              style="top: {{ block.settings.top }}%; left: {{ block.settings.left }}%;"
+              aria-label="{{ block.settings.title }}"
+              {{ block.shopify_attributes }}
+            >
+              <span class="hotspot__card">
+                <strong>{{ block.settings.title }}</strong>
+                <div>{{ block.settings.text }}</div>
+              </span>
+            </button>
+          {%- endif -%}
+        {%- endfor -%}
+        <p class="stage__hint">{{ section.settings.hint }}</p>
+      </div>
+      <div class="science-list">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'fact' -%}
+            <article {{ block.shopify_attributes }}>
+              <h3>{{ block.settings.title }}</h3>
+              <p>{{ block.settings.text }}</p>
+            </article>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "3D product explorer",
+  "class": "section-product-3d",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Product image" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Inside the capsule" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Explore the formula" },
+    { "type": "textarea", "id": "lead", "label": "Lead", "default": "Drag the bottle. Open a hotspot. See why farmers switch to water-soluble capsules." },
+    { "type": "text", "id": "hint", "label": "Hint", "default": "Drag to rotate · tap gold dots" }
+  ],
+  "blocks": [
+    {
+      "type": "hotspot",
+      "name": "Hotspot",
+      "settings": [
+        { "type": "range", "id": "top", "min": 8, "max": 88, "step": 1, "unit": "%", "label": "Top", "default": 28 },
+        { "type": "range", "id": "left", "min": 8, "max": 88, "step": 1, "unit": "%", "label": "Left", "default": 32 },
+        { "type": "text", "id": "title", "label": "Title", "default": "70% Potassium Humate" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Improves soil fertility and nutrient holding." }
+      ]
+    },
+    {
+      "type": "fact",
+      "name": "Science fact",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Humic fraction" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Builds soil structure and cation exchange so fertiliser is not wasted." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "3D product explorer",
+      "blocks": [
+        { "type": "hotspot", "settings": { "top": 26, "left": 30, "title": "70% Potassium Humate", "text": "Feeds soil biology and improves fertility from the root zone up." } },
+        { "type": "hotspot", "settings": { "top": 48, "left": 62, "title": "25% Fulvic Acid", "text": "Carries nutrients into the plant for faster, cleaner uptake." } },
+        { "type": "hotspot", "settings": { "top": 72, "left": 38, "title": "30 capsules", "text": "Water-soluble. One capsule. One 15 L tank. No messy measuring." } },
+        { "type": "fact", "settings": { "title": "Humic — the soil builder", "text": "Potassium humate improves soil structure, water holding, and the soil’s ability to keep nutrients where roots can use them." } },
+        { "type": "fact", "settings": { "title": "Fulvic — the nutrient carrier", "text": "Fulvic acid is a smaller molecule that chelates minerals and helps them move into the plant more efficiently." } },
+        { "type": "fact", "settings": { "title": "Capsule convenience", "text": "No drums, no spoons, no guesswork. Open, dissolve, wait, spray — consistent dose every time." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

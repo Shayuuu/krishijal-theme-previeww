@@ -1,0 +1,67 @@
+<section class="section" id="benefits">
+  <div class="container">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+        <h2 class="section__title">{{ section.settings.heading }}</h2>
+        <p class="section__lead">{{ section.settings.lead }}</p>
+      </div>
+    </div>
+    <div class="benefits">
+      {%- for block in section.blocks -%}
+        <article class="benefit reveal" {{ block.shopify_attributes }}>
+          <div class="benefit__icon">{% render 'icon', name: block.settings.icon %}</div>
+          <h3>{{ block.settings.title }}</h3>
+          <p>{{ block.settings.text }}</p>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Benefits grid",
+  "class": "section-benefits",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "From the roots up" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What healthy soil actually does" },
+    { "type": "textarea", "id": "lead", "label": "Lead", "default": "Four field-proven outcomes from a single, easy capsule routine." }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "roots", "label": "Roots" },
+            { "value": "water", "label": "Water" },
+            { "value": "yield", "label": "Yield" },
+            { "value": "soil", "label": "Soil" },
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "lab", "label": "Lab" }
+          ],
+          "default": "roots"
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Stronger roots" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Promotes deeper, denser root systems so plants can find more nutrition." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Benefits grid",
+      "blocks": [
+        { "type": "benefit", "settings": { "icon": "roots", "title": "Stronger roots", "text": "Stimulates root mass so crops stand stronger and absorb more from every irrigation." } },
+        { "type": "benefit", "settings": { "icon": "water", "title": "Better water retention", "text": "Improves soil structure so moisture stays in the root zone longer — especially in dry spells." } },
+        { "type": "benefit", "settings": { "icon": "yield", "title": "Higher yield", "text": "Better nutrient uptake and plant vigour that shows up at harvest, not just on the label." } },
+        { "type": "benefit", "settings": { "icon": "soil", "title": "Improves soil health", "text": "Rebuilds fertility and helps the land work harder this season and the next." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

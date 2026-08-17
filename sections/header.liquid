@@ -1,0 +1,74 @@
+<header class="header" data-header>
+  <div class="container header__inner">
+    <a class="logo" href="{{ routes.root_url }}" aria-label="{{ shop.name }}">
+      {%- if settings.logo != blank -%}
+        <img
+          src="{{ settings.logo | image_url: width: 320 }}"
+          alt="{{ shop.name | escape }}"
+          width="{{ settings.logo_width }}"
+          height="42"
+          style="width: {{ settings.logo_width }}px"
+        >
+      {%- else -%}
+        <svg class="logo__mark" viewBox="0 0 56 56" aria-hidden="true">
+          <path d="M28 8c9 0 16 9 16 18 0 10-7 17-16 20-9-3-16-10-16-20 0-9 7-18 16-18z" fill="none" stroke="#D4AF37" stroke-width="2"/>
+          <path d="M28 32c-4-6-3.5-12 0-15 3.5 3 4 9 0 15z" fill="#D4AF37"/>
+          <path d="M24 24c-5-2-6-8-3-11" fill="none" stroke="#76B82D" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M32 24c5-2 6-8 3-11" fill="none" stroke="#76B82D" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span class="logo__text">Krishi<span>Jal</span></span>
+      {%- endif -%}
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      {%- for link in section.settings.menu.links -%}
+        <a href="{{ link.url }}">{{ link.title }}</a>
+      {%- else -%}
+        <a href="/pages/shop">{{ 'header.shop' | t }}</a>
+        <a href="/pages/benefits">{{ 'header.benefits' | t }}</a>
+        <a href="/pages/how-to-use">{{ 'header.how_to_use' | t }}</a>
+        <a href="/pages/science">{{ 'header.science' | t }}</a>
+        <a href="/pages/about">{{ 'header.about' | t }}</a>
+        <a href="/pages/faq">{{ 'header.faq' | t }}</a>
+      {%- endfor -%}
+    </nav>
+
+    <div class="header__actions">
+      <a class="icon-btn" href="{{ routes.search_url }}" aria-label="{{ 'general.accessibility.search' | t }}">{% render 'icon', name: 'search' %}</a>
+      <button class="icon-btn cart-wrap" type="button" data-open-cart aria-label="{{ 'general.accessibility.cart' | t }}">
+        {% render 'icon', name: 'cart' %}
+        <span class="cart-count" data-cart-count>{{ cart.item_count }}</span>
+      </button>
+      <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="{{ 'general.accessibility.menu' | t }}">
+        {% render 'icon', name: 'menu' %}
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" data-mobile-nav aria-label="Mobile">
+    {%- for link in section.settings.menu.links -%}
+      <a href="{{ link.url }}">{{ link.title }}</a>
+    {%- else -%}
+      <a href="/pages/shop">{{ 'header.shop' | t }}</a>
+      <a href="/pages/benefits">{{ 'header.benefits' | t }}</a>
+      <a href="/pages/how-to-use">{{ 'header.how_to_use' | t }}</a>
+      <a href="/pages/science">{{ 'header.science' | t }}</a>
+      <a href="/pages/about">{{ 'header.about' | t }}</a>
+      <a href="/pages/faq">{{ 'header.faq' | t }}</a>
+    {%- endfor -%}
+  </nav>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

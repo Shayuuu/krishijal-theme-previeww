@@ -1,0 +1,13 @@
+<section class="section">
+  <div class="container">
+    <h1 class="section__title">Addresses</h1>
+    {%- for address in customer.addresses -%}
+      <article class="review" style="margin-bottom:1rem">
+        {{ address | format_address }}
+      </article>
+    {%- else -%}
+      <p>No addresses saved.</p>
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}{ "name": "Addresses" }{% endschema %}

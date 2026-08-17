@@ -1,0 +1,22 @@
+{% layout none %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{{ 'gift_cards.issued.title' | t: value: gift_card.balance | default: shop.name }}</title>
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+  </head>
+  <body>
+    <main class="section">
+      <div class="container" style="text-align:center;max-width:520px">
+        <h1>{{ shop.name }}</h1>
+        <p>Gift card · {{ gift_card.balance | money }}</p>
+        {%- if gift_card.enabled and gift_card.expired != true -%}
+          <p><code>{{ gift_card.code | format_code }}</code></p>
+          <a class="btn btn--gold" href="{{ shop.url }}">Shop now</a>
+        {%- endif -%}
+      </div>
+    </main>
+  </body>
+</html>

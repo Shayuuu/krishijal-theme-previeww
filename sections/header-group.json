@@ -1,0 +1,23 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "settings": {
+        "enable": true
+      },
+      "blocks": {
+        "m1": { "type": "message", "settings": { "text": "Free shipping on orders above ₹999" } },
+        "m2": { "type": "message", "settings": { "text": "70% Potassium Humate + 25% Fulvic Acid" } },
+        "m3": { "type": "message", "settings": { "text": "स्वस्थ मिट्टी, बेहतर फसल, खुशहाल किसान" } }
+      },
+      "block_order": ["m1", "m2", "m3"]
+    },
+    "header": {
+      "type": "header",
+      "settings": {}
+    }
+  },
+  "order": ["announcement", "header"]
+}

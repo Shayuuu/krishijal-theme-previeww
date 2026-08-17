@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code | default: 'en' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="{{ settings.color_forest | default: '#0f3d2e' }}">
+    <link rel="icon" href="{{ 'favicon.svg' | asset_url }}" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@500;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@500;700&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@500;700&display=swap"></noscript>
+    {% render 'meta-tags' %}
+    {{ content_for_header }}
+    {% render 'css-variables' %}
+    {{ 'theme.css' | asset_url | stylesheet_tag: preload: true }}
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+    {% render 'structured-data' %}
+  </head>
+  <body>
+    <a class="skip-link" href="#MainContent">{{ 'general.accessibility.skip_to_content' | t }}</a>
+    {% sections 'header-group' %}
+    <main id="MainContent" role="main">
+      {{ content_for_layout }}
+    </main>
+    {% sections 'footer-group' %}
+
+    <div class="drawer" data-drawer aria-hidden="true">
+      <div class="drawer__overlay" data-close-cart></div>
+      <aside class="drawer__panel" role="dialog" aria-label="{{ 'cart.title' | t }}">
+        <div class="drawer__head">
+          <h2>{{ 'cart.title' | t }}</h2>
+          <button class="icon-btn" type="button" data-close-cart aria-label="{{ 'general.accessibility.close' | t }}">{% render 'icon', name: 'close' %}</button>
+        </div>
+        <p data-cart-empty>{{ 'cart.empty' | t }}</p>
+        <div data-cart-lines></div>
+        <div class="drawer__foot">
+          <p><span>{{ 'cart.subtotal' | t }}</span> <strong data-subtotal>₹0</strong></p>
+          <a class="btn btn--gold btn--full" href="{{ routes.cart_url }}">{{ 'cart.checkout' | t }}</a>
+        </div>
+      </aside>
+    </div>
+    <div class="toast" data-toast role="status"></div>
+  </body>
+</html>

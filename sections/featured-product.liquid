@@ -1,0 +1,131 @@
+{%- liquid
+  assign product = section.settings.product
+  assign image = 'product-bottle.jpg' | asset_url
+  if section.settings.image != blank
+    assign image = section.settings.image | image_url: width: 900
+  elsif product and product.featured_image
+    assign image = product.featured_image | image_url: width: 900
+  endif
+  assign title = section.settings.heading | default: product.title | default: 'Humic + Fulvic Soil Conditioner'
+-%}
+<section class="section section--cream" id="shop">
+  <div class="container">
+    <div class="offer" data-offer>
+      <div class="offer__visual">
+        <img src="{{ image }}" alt="{{ title | escape }}" width="340" height="460" loading="lazy">
+        <div class="offer__chip">{{ section.settings.chip }}</div>
+      </div>
+      <div>
+        <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+        <h2 class="section__title">{{ title }}</h2>
+        <p class="section__lead">{{ section.settings.description }}</p>
+        <p>
+          <span class="price-now" data-price>₹499</span>
+          <small data-compare></small>
+        </p>
+        <div class="packs" role="list">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'pack' -%}
+              <button
+                class="pack{% if forloop.first %} is-active{% endif %}"
+                type="button"
+                data-pack
+                data-price="{{ block.settings.price }}"
+                data-compare="{{ block.settings.compare_price }}"
+                data-label="{{ block.settings.title | escape }}"
+                data-variant-id="{{ block.settings.variant_id | default: 'demo-' | append: forloop.index }}"
+                aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+                {{ block.shopify_attributes }}
+              >
+                <span class="pack__radio"></span>
+                <span>
+                  <strong>
+                    {{ block.settings.title }}
+                    {%- if block.settings.tag != blank -%}<span class="pack__tag">{{ block.settings.tag }}</span>{%- endif -%}
+                  </strong>
+                  <small>{{ block.settings.subtitle }}</small>
+                </span>
+                <span class="pack__price">
+                  ₹{{ block.settings.price }}
+                  {%- if block.settings.compare_price > block.settings.price -%}
+                    <s>₹{{ block.settings.compare_price }}</s>
+                  {%- endif -%}
+                </span>
+              </button>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+        <ul class="highlights">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'highlight' -%}
+              <li {{ block.shopify_attributes }}>{{ block.settings.text }}</li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+        {%- if product != blank -%}
+          {%- form 'product', product, class: 'product-form', data-product-form: '', data-title: title, data-image: image, data-price: '499' -%}
+            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+            <input type="hidden" name="quantity" value="1">
+            <button class="btn btn--gold btn--full" type="submit">{{ section.settings.button_label }}</button>
+          {%- endform -%}
+        {%- else -%}
+          <form class="product-form" data-product-form data-title="{{ title | escape }}" data-image="{{ image | escape }}" data-price="499">
+            <input type="hidden" name="id" value="demo-1">
+            <input type="hidden" name="quantity" value="1">
+            <button class="btn btn--gold btn--full" type="submit">{{ section.settings.button_label }}</button>
+          </form>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured product",
+  "class": "section-featured-product",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "image_picker", "id": "image", "label": "Override image" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Flagship formula" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Humic + Fulvic Soil Conditioner" },
+    { "type": "textarea", "id": "description", "label": "Description", "default": "Easy-to-use water-soluble capsules that improve soil fertility, water retention, root strength, and nutrient absorption — suitable for every crop." },
+    { "type": "text", "id": "chip", "label": "Image chip", "default": "For all crops · 100% eco-friendly" },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Add to cart" }
+  ],
+  "blocks": [
+    {
+      "type": "pack",
+      "name": "Pack",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "30-day starter" },
+        { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "30 water-soluble capsules" },
+        { "type": "text", "id": "tag", "label": "Tag" },
+        { "type": "number", "id": "price", "label": "Price (INR)", "default": 499 },
+        { "type": "number", "id": "compare_price", "label": "Compare at", "default": 599 },
+        { "type": "text", "id": "variant_id", "label": "Variant ID (optional)" }
+      ]
+    },
+    {
+      "type": "highlight",
+      "name": "Highlight",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Dissolves cleanly in water" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured product",
+      "blocks": [
+        { "type": "pack", "settings": { "title": "Starter pack", "subtitle": "30 capsules · 1 acre start", "price": 499, "compare_price": 599 } },
+        { "type": "pack", "settings": { "title": "Visible results pack", "subtitle": "60 capsules · most farmers choose this", "tag": "Most popular", "price": 899, "compare_price": 1198 } },
+        { "type": "pack", "settings": { "title": "Season value pack", "subtitle": "90 capsules · best per application", "tag": "Best value", "price": 1199, "compare_price": 1797 } },
+        { "type": "highlight", "settings": { "text": "1 capsule → 15 L sprayer coverage" } },
+        { "type": "highlight", "settings": { "text": "Repeat every 15–20 days" } },
+        { "type": "highlight", "settings": { "text": "Best applied in morning or evening" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,13 @@
+<section class="section">
+  <div class="container" style="max-width:420px">
+    <h1 class="section__title">Create account</h1>
+    {%- form 'create_customer' -%}
+      <input type="text" name="customer[first_name]" placeholder="First name" required style="width:100%;margin:.4rem 0;padding:.8rem;border-radius:.8rem;border:1px solid var(--kj-line)">
+      <input type="text" name="customer[last_name]" placeholder="Last name" style="width:100%;margin:.4rem 0;padding:.8rem;border-radius:.8rem;border:1px solid var(--kj-line)">
+      <input type="email" name="customer[email]" placeholder="Email" required style="width:100%;margin:.4rem 0;padding:.8rem;border-radius:.8rem;border:1px solid var(--kj-line)">
+      <input type="password" name="customer[password]" placeholder="Password" required style="width:100%;margin:.4rem 0 1rem;padding:.8rem;border-radius:.8rem;border:1px solid var(--kj-line)">
+      <button class="btn btn--gold btn--full" type="submit">Register</button>
+    {%- endform -%}
+  </div>
+</section>
+{% schema %}{ "name": "Register" }{% endschema %}

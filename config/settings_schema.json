@@ -1,0 +1,70 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "KrishiJal",
+    "theme_version": "1.0.0",
+    "theme_author": "KrishiJal",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "min": 80,
+        "max": 220,
+        "step": 4,
+        "unit": "px",
+        "label": "Logo width",
+        "default": 148
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      },
+      {
+        "type": "text",
+        "id": "hindi_tagline",
+        "label": "Hindi tagline",
+        "default": "स्वस्थ मिट्टी, बेहतर फसल, खुशहाल किसान"
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      { "type": "color", "id": "color_forest", "label": "Forest green", "default": "#0f3d2e" },
+      { "type": "color", "id": "color_forest_deep", "label": "Deep forest", "default": "#08261c" },
+      { "type": "color", "id": "color_gold", "label": "Gold", "default": "#d4af37" },
+      { "type": "color", "id": "color_cream", "label": "Cream", "default": "#f6f1e4" },
+      { "type": "color", "id": "color_ink", "label": "Ink", "default": "#14211c" }
+    ]
+  },
+  {
+    "name": "Social",
+    "settings": [
+      { "type": "text", "id": "social_instagram", "label": "Instagram URL" },
+      { "type": "text", "id": "social_youtube", "label": "YouTube URL" },
+      { "type": "text", "id": "social_facebook", "label": "Facebook URL" },
+      { "type": "text", "id": "social_whatsapp", "label": "WhatsApp URL" }
+    ]
+  },
+  {
+    "name": "SEO & sharing",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "social_share_image",
+        "label": "Social share image"
+      }
+    ]
+  }
+]

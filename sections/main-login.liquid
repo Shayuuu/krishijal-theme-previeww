@@ -1,0 +1,14 @@
+<section class="section">
+  <div class="container" style="max-width:420px">
+    <h1 class="section__title">Account</h1>
+    {%- form 'customer_login' -%}
+      <label for="email">Email</label>
+      <input id="email" type="email" name="customer[email]" required style="width:100%;margin:.4rem 0 1rem;padding:.8rem;border-radius:.8rem;border:1px solid var(--kj-line)">
+      <label for="pass">Password</label>
+      <input id="pass" type="password" name="customer[password]" required style="width:100%;margin:.4rem 0 1rem;padding:.8rem;border-radius:.8rem;border:1px solid var(--kj-line)">
+      <button class="btn btn--gold btn--full" type="submit">Sign in</button>
+    {%- endform -%}
+    <p><a href="{{ routes.account_register_url }}">Create account</a></p>
+  </div>
+</section>
+{% schema %}{ "name": "Login" }{% endschema %}

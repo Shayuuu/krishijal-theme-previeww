@@ -1,0 +1,58 @@
+<section class="section" id="trust">
+  <div class="container">
+    <div class="trust">
+      {%- for block in section.blocks -%}
+        <article class="trust__item" {{ block.shopify_attributes }}>
+          <div class="trust__icon">{% render 'icon', name: block.settings.icon %}</div>
+          <div>
+            <strong>{{ block.settings.title }}</strong>
+            <span>{{ block.settings.text }}</span>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Trust bar",
+  "class": "section-trust",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Badge",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "lab", "label": "Lab" },
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "india", "label": "Made in India" },
+            { "value": "iso", "label": "Certified" },
+            { "value": "water", "label": "Water" },
+            { "value": "soil", "label": "Soil" }
+          ],
+          "default": "lab"
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Science-backed" },
+        { "type": "text", "id": "text", "label": "Text", "default": "70% Potassium Humate" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust bar",
+      "blocks": [
+        { "type": "item", "settings": { "icon": "lab", "title": "Science-backed", "text": "70% Potassium Humate" } },
+        { "type": "item", "settings": { "icon": "leaf", "title": "100% eco-friendly", "text": "Safe for soil & crops" } },
+        { "type": "item", "settings": { "icon": "india", "title": "Made in India", "text": "Built for Indian farms" } },
+        { "type": "item", "settings": { "icon": "iso", "title": "ISO 9001:2015", "text": "Quality you can trust" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,37 @@
+<section class="section">
+  <div class="container">
+    <div class="cta">
+      <div class="cta__body">
+        <p class="eyebrow" style="color:#f3d77a">{{ section.settings.eyebrow }}</p>
+        <h2 class="section__title">{{ section.settings.heading }}</h2>
+        <p class="section__lead">{{ section.settings.lead }}</p>
+        <div class="hero__actions">
+          <a class="btn btn--gold" href="{{ section.settings.button_link | default: '#shop' }}">{{ section.settings.button_label }}</a>
+        </div>
+      </div>
+      <div class="cta__media">
+        {%- if section.settings.image != blank -%}
+          <img src="{{ section.settings.image | image_url: width: 1200 }}" alt="" width="640" height="420" loading="lazy">
+        {%- else -%}
+          <img src="{{ 'roots-soil.jpg' | asset_url }}" alt="" width="640" height="420" loading="lazy">
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "CTA banner",
+  "class": "section-cta",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Start this season right" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Feed the soil. The harvest will follow." },
+    { "type": "textarea", "id": "lead", "label": "Lead", "default": "Choose a capsule pack and put healthier roots to work in the next 15 days." },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Shop KrishiJal" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "CTA banner" }]
+}
+{% endschema %}

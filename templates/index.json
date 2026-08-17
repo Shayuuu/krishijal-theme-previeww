@@ -1,0 +1,166 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "settings": {
+        "kicker": "Humic + Fulvic Soil Conditioner",
+        "heading": "Healthy Soil. Stronger Crops. Better Harvests.",
+        "hindi": "स्वस्थ मिट्टी, बेहतर फसल, खुशहाल किसान",
+        "subheading": "Water-soluble capsule technology enriched with 70% Potassium Humate and 25% Fulvic Acid — built for farmers who want better yields without harming the land.",
+        "button_label": "Shop soil conditioner",
+        "button_2_label": "See how it works",
+        "badge": "30 capsules",
+        "formula_bar": "Enriched with 70% Potassium Humate  |  25% Fulvic Acid  |  For all crops"
+      },
+      "blocks": {
+        "s1": { "type": "stat", "settings": { "value": "70%", "label": "Potassium Humate" } },
+        "s2": { "type": "stat", "settings": { "value": "25%", "label": "Fulvic Acid" } },
+        "s3": { "type": "stat", "settings": { "value": "30", "label": "Water-soluble capsules" } }
+      },
+      "block_order": ["s1", "s2", "s3"]
+    },
+    "trust": {
+      "type": "trust-bar",
+      "blocks": {
+        "t1": { "type": "item", "settings": { "icon": "lab", "title": "Science-backed", "text": "70% Potassium Humate" } },
+        "t2": { "type": "item", "settings": { "icon": "leaf", "title": "100% eco-friendly", "text": "Safe for soil & crops" } },
+        "t3": { "type": "item", "settings": { "icon": "india", "title": "Made in India", "text": "Built for Indian farms" } },
+        "t4": { "type": "item", "settings": { "icon": "iso", "title": "ISO 9001:2015", "text": "Quality you can trust" } }
+      },
+      "block_order": ["t1", "t2", "t3", "t4"]
+    },
+    "product": {
+      "type": "featured-product",
+      "settings": {
+        "eyebrow": "Flagship formula",
+        "heading": "Humic + Fulvic Soil Conditioner",
+        "description": "Easy-to-use water-soluble capsules that improve soil fertility, water retention, root strength, and nutrient absorption — suitable for every crop.",
+        "chip": "For all crops · 100% eco-friendly",
+        "button_label": "Add to cart"
+      },
+      "blocks": {
+        "p1": { "type": "pack", "settings": { "title": "Starter pack", "subtitle": "30 capsules · 1 acre start", "price": 499, "compare_price": 599 } },
+        "p2": { "type": "pack", "settings": { "title": "Visible results pack", "subtitle": "60 capsules · most farmers choose this", "tag": "Most popular", "price": 899, "compare_price": 1198 } },
+        "p3": { "type": "pack", "settings": { "title": "Season value pack", "subtitle": "90 capsules · best per application", "tag": "Best value", "price": 1199, "compare_price": 1797 } },
+        "h1": { "type": "highlight", "settings": { "text": "1 capsule → 15 L sprayer coverage" } },
+        "h2": { "type": "highlight", "settings": { "text": "Repeat every 15–20 days" } },
+        "h3": { "type": "highlight", "settings": { "text": "Best applied in morning or evening" } }
+      },
+      "block_order": ["p1", "p2", "p3", "h1", "h2", "h3"]
+    },
+    "benefits": {
+      "type": "benefits-grid",
+      "settings": {
+        "eyebrow": "From the roots up",
+        "heading": "What healthy soil actually does",
+        "lead": "Four field-proven outcomes from a single, easy capsule routine."
+      },
+      "blocks": {
+        "b1": { "type": "benefit", "settings": { "icon": "roots", "title": "Stronger roots", "text": "Stimulates root mass so crops stand stronger and absorb more from every irrigation." } },
+        "b2": { "type": "benefit", "settings": { "icon": "water", "title": "Better water retention", "text": "Improves soil structure so moisture stays in the root zone longer — especially in dry spells." } },
+        "b3": { "type": "benefit", "settings": { "icon": "yield", "title": "Higher yield", "text": "Better nutrient uptake and plant vigour that shows up at harvest, not just on the label." } },
+        "b4": { "type": "benefit", "settings": { "icon": "soil", "title": "Improves soil health", "text": "Rebuilds fertility and helps the land work harder this season and the next." } }
+      },
+      "block_order": ["b1", "b2", "b3", "b4"]
+    },
+    "explorer": {
+      "type": "product-3d",
+      "settings": {
+        "eyebrow": "Inside the capsule",
+        "heading": "Explore the formula",
+        "lead": "Drag the bottle. Open a hotspot. See why farmers switch to water-soluble capsules.",
+        "hint": "Drag to rotate · tap gold dots"
+      },
+      "blocks": {
+        "hs1": { "type": "hotspot", "settings": { "top": 26, "left": 30, "title": "70% Potassium Humate", "text": "Feeds soil biology and improves fertility from the root zone up." } },
+        "hs2": { "type": "hotspot", "settings": { "top": 48, "left": 62, "title": "25% Fulvic Acid", "text": "Carries nutrients into the plant for faster, cleaner uptake." } },
+        "hs3": { "type": "hotspot", "settings": { "top": 72, "left": 38, "title": "30 capsules", "text": "Water-soluble. One capsule. One 15 L tank. No messy measuring." } },
+        "f1": { "type": "fact", "settings": { "title": "Humic — the soil builder", "text": "Potassium humate improves soil structure, water holding, and the soil’s ability to keep nutrients where roots can use them." } },
+        "f2": { "type": "fact", "settings": { "title": "Fulvic — the nutrient carrier", "text": "Fulvic acid is a smaller molecule that chelates minerals and helps them move into the plant more efficiently." } },
+        "f3": { "type": "fact", "settings": { "title": "Capsule convenience", "text": "No drums, no spoons, no guesswork. Open, dissolve, wait, spray — consistent dose every time." } }
+      },
+      "block_order": ["hs1", "hs2", "hs3", "f1", "f2", "f3"]
+    },
+    "howto": {
+      "type": "how-it-works",
+      "settings": {
+        "eyebrow": "Easy 3-step process",
+        "heading": "Dissolve. Activate. Apply.",
+        "lead": "Water-soluble capsule technology — consistent results without complicated mixing."
+      },
+      "blocks": {
+        "st1": { "type": "step", "settings": { "title": "Dissolve", "text": "Open 1 capsule and add it to 1 glass (200–250 ml) of clean water.", "meta": "Step 1" } },
+        "st2": { "type": "step", "settings": { "title": "Activate", "text": "Stir well and let it stand for 1–2 hours for best results.", "meta": "Step 2" } },
+        "st3": { "type": "step", "settings": { "title": "Apply", "text": "Pour the prepared solution into a 15 L sprayer tank, fill with water, and spray evenly on crops.", "meta": "Step 3" } },
+        "n1": { "type": "note", "settings": { "text": "Suitable for all crops" } },
+        "n2": { "type": "note", "settings": { "text": "Repeat every 15–20 days" } },
+        "n3": { "type": "note", "settings": { "text": "Best applied in morning or evening" } }
+      },
+      "block_order": ["st1", "st2", "st3", "n1", "n2", "n3"]
+    },
+    "about": {
+      "type": "about-brand",
+      "settings": {
+        "eyebrow": "Our story",
+        "heading": "Healthy soil is the harvest.",
+        "body": "<p>KrishiJal is an innovative agricultural solutions brand dedicated to improving soil health and enhancing crop productivity through science-backed, eco-friendly products. Designed for farmers who seek better yields with sustainable farming practices, KrishiJal offers advanced soil conditioning solutions that strengthen plant growth from the roots up.</p><p>Our flagship Humic + Fulvic Soil Conditioner is enriched with 70% Potassium Humate and 25% Fulvic Acid. Every product is developed with a focus on efficiency, quality, and environmental responsibility — helping farmers achieve higher yields while nurturing the land for future generations.</p>",
+        "quote": "स्वस्थ मिट्टी, बेहतर फसल, खुशहाल किसान"
+      }
+    },
+    "crops": {
+      "type": "crop-grid",
+      "settings": {
+        "eyebrow": "For all crops",
+        "heading": "One routine. Every field.",
+        "lead": "From paddy to horticulture — the same capsule protocol, adapted to your spray tank."
+      },
+      "blocks": {
+        "c1": { "type": "crop", "settings": { "title": "Paddy", "text": "Tillering & grain fill" } },
+        "c2": { "type": "crop", "settings": { "title": "Wheat", "text": "Rooting & ear formation" } },
+        "c3": { "type": "crop", "settings": { "title": "Cotton", "text": "Boll setting support" } },
+        "c4": { "type": "crop", "settings": { "title": "Sugarcane", "text": "Cane vigour" } },
+        "c5": { "type": "crop", "settings": { "title": "Vegetables", "text": "Nursery to harvest" } },
+        "c6": { "type": "crop", "settings": { "title": "Orchards", "text": "Flowering & fruit set" } }
+      },
+      "block_order": ["c1", "c2", "c3", "c4", "c5", "c6"]
+    },
+    "reviews": {
+      "type": "testimonials",
+      "settings": {
+        "eyebrow": "From the field",
+        "heading": "Farmers who switched the soil first"
+      },
+      "blocks": {
+        "r1": { "type": "review", "settings": { "stars": 5, "quote": "Capsule mixing is simple and the crop stayed greener through a dry patch. Water holding is the difference I noticed first.", "name": "Ramesh Patil", "role": "Sugarcane farmer, Kolhapur" } },
+        "r2": { "type": "review", "settings": { "stars": 5, "quote": "We used it on vegetables after transplanting. Root establishment was faster than last season, and the spray tank stayed clean.", "name": "Lakshmi Reddy", "role": "Horticulture, Guntur" } },
+        "r3": { "type": "review", "settings": { "stars": 5, "quote": "I was tired of messy powders. One capsule, wait, spray. My paddy tillering improved and I will repeat every 15 days.", "name": "Harjeet Singh", "role": "Paddy farmer, Ludhiana" } }
+      },
+      "block_order": ["r1", "r2", "r3"]
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "eyebrow": "Questions",
+        "heading": "Before you add it to the tank"
+      },
+      "blocks": {
+        "q1": { "type": "item", "settings": { "question": "Which crops can I use KrishiJal on?", "answer": "It is formulated for all crops — cereals, pulses, vegetables, sugarcane, cotton, and orchards. Follow the same 1 capsule to 15 L sprayer method." } },
+        "q2": { "type": "item", "settings": { "question": "How often should I spray?", "answer": "Repeat every 15–20 days. Apply in the morning or evening for best absorption." } },
+        "q3": { "type": "item", "settings": { "question": "Why wait 1–2 hours after mixing?", "answer": "The activate step lets the humic and fulvic fractions fully dissolve so the spray is even and effective." } },
+        "q4": { "type": "item", "settings": { "question": "Is it safe and eco-friendly?", "answer": "Yes. KrishiJal is 100% safe and eco-friendly when used as directed, and designed to nourish soil rather than strip it." } },
+        "q5": { "type": "item", "settings": { "question": "What is in each capsule?", "answer": "The flagship conditioner is enriched with 70% Potassium Humate and 25% Fulvic Acid in a water-soluble capsule." } }
+      },
+      "block_order": ["q1", "q2", "q3", "q4", "q5"]
+    },
+    "cta": {
+      "type": "cta-banner",
+      "settings": {
+        "eyebrow": "Start this season right",
+        "heading": "Feed the soil. The harvest will follow.",
+        "lead": "Choose a capsule pack and put healthier roots to work in the next 15 days.",
+        "button_label": "Shop KrishiJal"
+      }
+    }
+  },
+  "order": ["hero", "trust", "product", "benefits", "explorer", "howto", "about", "crops", "reviews", "faq", "cta"]
+}

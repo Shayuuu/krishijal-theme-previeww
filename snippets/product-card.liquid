@@ -1,0 +1,19 @@
+<a class="card" href="{{ product.url }}">
+  {%- if product.featured_image -%}
+    <img
+      src="{{ product.featured_image | image_url: width: 720 }}"
+      srcset="{{ product.featured_image | image_url: width: 360 }} 360w, {{ product.featured_image | image_url: width: 720 }} 720w"
+      sizes="(min-width: 900px) 25vw, 50vw"
+      alt="{{ product.featured_image.alt | default: product.title | escape }}"
+      width="360"
+      height="450"
+      loading="lazy"
+    >
+  {%- else -%}
+    {{ 'product-bottle.jpg' | asset_url | img_tag: product.title }}
+  {%- endif -%}
+  <div class="card__body">
+    <h3>{{ product.title }}</h3>
+    <p>{{ product.price | money }}</p>
+  </div>
+</a>
